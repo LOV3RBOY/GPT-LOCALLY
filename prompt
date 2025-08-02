@@ -1,0 +1,150 @@
+Prompt:
+
+You are a full-stack AI dev agent. Set up a local and GitHub-hosted development environment for a project called `ableton-gpt-agent`. The goal is to create a local AI music production assistant that integrates with Ableton Live and lets the user co-create music by chatting in natural language.
+
+---
+
+### 🛠️ Build Overview
+
+Create a project named `ableton-gpt-agent` that includes:
+
+* A terminal-based conversational GPT-4 assistant (`agent.py`)
+* Real-time execution of Ableton-related commands (via LiveOSC or PyAutoGUI)
+* Access to local file system (to browse sample folders, import/export)
+* Persistent memory of session context (can be basic flat file or JSON)
+* Support for audio file conversion, bouncing/exporting from Ableton
+* Sample commands like:
+
+  * “Start a new track at 125 BPM”
+  * “Load the kick from `~/Samples/Kicks/Kick_09.wav`”
+  * “Mix and export this loop as WAV”
+  * “Recreate the drop from this YouTube link: \[link]”
+
+---
+
+### 📦 Repo Structure
+
+```
+ableton-gpt-agent/
+├── agent.py                 # Main agent logic (chat loop + command interpreter)
+├── ableton_control.py       # Ableton integration logic (LiveOSC/PyAutoGUI)
+├── audio_utils.py           # File conversion, waveform inspection
+├── commands/                # Modular command scripts (e.g., load_sample, bounce_track)
+├── install.sh               # One-line installer
+├── requirements.txt
+├── .env                     # API Key and config
+├── README.md
+```
+
+---
+
+### ✅ Step-by-Step Instructions
+
+1. **Create a GitHub repo** under the user's account named `ableton-gpt-agent`.
+
+2. **Generate the following files**:
+
+---
+
+#### 📄 `agent.py`
+
+A command-line assistant that reads user input, interprets intent, and calls functions from the command modules.
+
+> Use GPT-4 API (user will enter key during install).
+> Add real-time suggestions in the terminal UI.
+
+---
+
+#### 📄 `ableton_control.py`
+
+Python module to:
+
+* Launch Ableton (on macOS or Windows)
+* Send commands via [LiveOSC](https://github.com/hanshuebner/LiveOSC) or simulate GUI interaction via `pyautogui` (e.g., drag/drop samples)
+
+---
+
+#### 📄 `audio_utils.py`
+
+Utility functions to:
+
+* Convert MP3/WAV/AIFF using `pydub` or `sox`
+* Normalize/gain-stage clips
+* Apply basic mastering using `ffmpeg` or external VSTs (optional)
+
+---
+
+#### 📄 `install.sh`
+
+One-line setup script:
+
+```bash
+#!/bin/bash
+
+clear
+echo \"🎛 Setting up Ableton GPT Agent...\"
+
+read -p \"Enter your OpenAI API Key: \" OPENAI_API_KEY
+mkdir -p ~/ableton-gpt-agent && cd ~/ableton-gpt-agent
+
+git clone https://github.com/USER/ableton-gpt-agent.git .
+echo \"OPENAI_API_KEY=$OPENAI_API_KEY\" > .env
+
+pip install -r requirements.txt
+chmod +x agent.py
+
+echo \"✅ Ready. Run it with: python3 agent.py\"
+```
+
+---
+
+#### 📄 `requirements.txt`
+
+```txt
+openai
+pyautogui
+pynput
+python-dotenv
+pydub
+flask
+```
+
+---
+
+#### 🧪 Example Agent Usage
+
+Once running:
+
+```
+$ python3 agent.py
+🎛 Ableton GPT Agent Ready.
+> Start a new track at 122BPM with house drums and dark pad
+> Load Reese bass from ~/Samples/Bass/Reese_01.wav
+> Open serum and make a UK bass Donk patch
+> Apply FX, Eg: EQ,Comprressor ETC  as per user request
+> Export as demo1.wav
+```
+
+Agent parses each line, updates project in Ableton, and reports back.
+
+---
+
+### 📤 Final Deliverables
+
+* Push all code to GitHub repo `ableton-gpt-agent`
+* Provide a one-line installer:
+
+```bash
+/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/YOUR_USER/ableton-gpt-agent/main/install.sh)\"
+```
+
+* Optionally provide a local desktop UI later (e.g., Electron or Flask front-end)
+
+---
+
+### 🧠 Agent Notes
+
+* Ensure platform compatibility (macOS).
+* Default to using `pyautogui` if LiveOSC is not enabled in Ableton.
+* Store recent session data locally in `session.json` so the agent remembers context.
+* Plan for future plugin expansion (e.g., use SoX to analyze RMS levels).
